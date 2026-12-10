@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technikanker Kerpen – Sami Sadrija · Geduldige Technikhilfe vor Ort</title>
+  <meta name="description" content="Technikanker Kerpen (Sami Sadrija): Geduldige Technikhilfe vor Ort in 50169 Kerpen & Umgebung. Schulungen für Senioren (Handy & Laptop), Smartphone-Umzug, WLAN, PC & Drucker." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-ice: #e8f1ff;
+      --bg-ice-soft: #f2f7ff;
+      --navy-dark: #091e3a;
+      --navy: #0f2d56;
+      --navy-mid: #1e40af;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --primary-border: #93c5fd;
+      --surface: #ffffff;
+      --border: #cfe0fc;
+      --border-strong: #94b8f0;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-soft: #475569;
+      --success: #0f766e;
+      --success-soft: #f0fdfa;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(15, 45, 86, 0.06);
+      --shadow-md: 0 14px 30px rgba(29, 78, 216, 0.14);
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header (Deep Blue) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 30, 58, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.2);
+      color: #ffffff;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      padding: 8px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 1px solid rgba(191, 219, 254, 0.45);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #bfdbfe;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9375rem;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(191, 219, 254, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px 18px;
+      border-top: 1px solid rgba(147, 197, 253, 0.2);
+      background: var(--navy-dark);
+    }
+
+    .mobile-nav.is-open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 10px 8px;
+      font-weight: 500;
+      color: #dbeafe;
+      border-radius: 8px;
+    }
+
+    .mobile-nav a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(9, 30, 58, 0.22);
+    }
+
+    .btn-white:hover {
+      background: #eff6ff;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(191, 219, 254, 0.45);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.875rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-ice {
+      background: linear-gradient(180deg, var(--bg-ice-soft) 0%, var(--bg-ice) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-navy {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+    }
+
+    .section-navy h2,
+    .section-navy h3 {
+      color: #ffffff;
+    }
+
+    .section-navy .section-kicker {
+      color: #93c5fd;
+    }
+
+    .section-navy .section-lead {
+      color: #dbeafe;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Rich Blue Hero */
+    .hero {
+      padding: 60px 0 72px;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, #153e75 55%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-brand-line {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 4vw, 2.8rem);
+      line-height: 1.14;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 1.075rem;
+      color: #dbeafe;
+      margin: 0 0 28px;
+      max-width: 580px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      font-size: 0.9rem;
+      color: #e0edff;
+      font-weight: 500;
+    }
+
+    .trust-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-list svg {
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(191, 219, 254, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 18px 38px rgba(9, 30, 58, 0.28);
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #bfdbfe;
+      letter-spacing: 0.02em;
+    }
+
+    .quick-topics {
+      display: grid;
+      gap: 11px;
+    }
+
+    .quick-topic {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(9, 30, 58, 0.36);
+      border: 1px solid rgba(191, 219, 254, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .quick-topic:hover {
+      background: rgba(9, 30, 58, 0.52);
+      transform: translateY(-1px);
+    }
+
+    .quick-topic-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quick-topic strong {
+      display: block;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .quick-topic span {
+      font-size: 0.85rem;
+      color: #dbeafe;
+    }
+
+    /* Featured Senior Training Card */
+    .featured-training {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .featured-training h3 {
+      color: #ffffff;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .featured-training p {
+      margin: 0 0 14px;
+      color: #dbeafe;
+      font-size: 0.975rem;
+    }
+
+    .featured-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.92rem;
+      color: #eff6ff;
+    }
+
+    .featured-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .featured-list li::before {
+      content: "✓";
+      color: #93c5fd;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .featured-price-box {
+      background: rgba(9, 30, 58, 0.34);
+      border: 1px solid rgba(191, 219, 254, 0.3);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .featured-price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .featured-note {
+      font-size: 0.84rem;
+      color: #dbeafe;
+    }
+
+    /* Services Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    .price-tag {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      background: var(--primary-soft);
+      padding: 5px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .service-desc {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    .service-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.885rem;
+      color: var(--text-muted);
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .service-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .draft-notice {
+      margin-top: 24px;
+      padding: 15px 18px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .value-item {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-ice-soft);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .value-item:hover {
+      background: var(--bg-ice);
+      border-color: var(--primary-border);
+    }
+
+    .value-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--navy-mid));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .value-item h3 {
+      font-size: 1.075rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .value-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    /* Steps on Navy */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(191, 219, 254, 0.24);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3b82f6;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.075rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.9375rem;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 800px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-ice-soft);
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-btn:hover {
+      background: var(--bg-ice);
+    }
+
+    .faq-icon {
+      color: var(--primary);
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: transform 0.16s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    .faq-item.is-open .faq-panel {
+      display: block;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-info-card,
+    .contact-helper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-channels {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .channel-box {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      background: var(--bg-ice-soft);
+    }
+
+    .channel-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .channel-value {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.975rem;
+    }
+
+    .channel-hint {
+      font-size: 0.825rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--primary-border);
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--bg-ice-soft);
+      border: 1px dashed var(--primary-border);
+      font-size: 0.875rem;
+      color: var(--navy);
+      white-space: pre-wrap;
+    }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .copy-feedback.is-visible {
+      display: block;
+    }
+
+    /* Footer (Deep Navy) */
+    .site-footer {
+      border-top: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 36px 0;
+      background: var(--navy-dark);
+      font-size: 0.875rem;
+      color: #bfdbfe;
+    }
+
+    .site-footer strong {
+      color: #ffffff;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: #93c5fd;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-links button:hover {
+      color: #ffffff;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(9, 30, 58, 0.55);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(9, 30, 58, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: var(--bg-ice);
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .modal-body p {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .menu-toggle,
+      .mobile-nav {
+        display: none !important;
+      }
+      .hero {
+        padding: 78px 0 88px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.22fr 0.92fr;
+        gap: 48px;
+      }
+      .featured-training {
+        grid-template-columns: 1.45fr 0.85fr;
+        padding: 32px;
+      }
+      .cards-grid,
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: 1fr 1.1fr;
+      }
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.2"></circle>
+            <line x1="12" y1="7.5" x2="12" y2="21"></line>
+            <path d="M5 13a7 7 0 0 0 14 0"></path>
+            <line x1="8" y1="10" x2="16" y2="10"></line>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Technikanker Kerpen</span>
+          <span class="brand-sub">Sami Sadrija · Geduldige Technikhilfe vor Ort</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#leistungen">Leistungen &amp; Schulung</a>
+        <a href="#vorteile">Warum ich</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#faq">Fragen</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#kontakt" class="btn btn-white btn-sm">Termin anfragen</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#leistungen">Leistungen &amp; Schulung</a>
+      <a href="#vorteile">Warum Technikanker</a>
+      <a href="#ablauf">So läuft’s ab</a>
+      <a href="#faq">Häufige Fragen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-brand-line">Technikanker Kerpen · Für Privatkunden, Senioren &amp; kleine Betriebe</div>
+          <h1>Ruhige Technik-Hilfe &amp; verständliche Schulungen – direkt bei Ihnen vor Ort.</h1>
+          <p class="hero-subtitle">
+            Ob Einrichtung von Smartphone, WLAN, PC &amp; Drucker oder eine geduldige Schritt-für-Schritt-Schulung für Handy und Laptop: Ich begleite Sie ohne Fachchinesisch und auf Wunsch ohne Cloud-Zwang.
+          </p>
+          <div class="hero-cta">
+            <a href="#kontakt" class="btn btn-white">Unverbindlich anfragen</a>
+            <a href="#leistungen" class="btn btn-outline-light">Leistungen &amp; Schulung ansehen</a>
+          </div>
+          <ul class="trust-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Vor Ort in 50169 Kerpen &amp; Umkreis
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Geduldige Schulungen
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Auf Wunsch lokale Konten
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="Typische Anliegen">
+          <div class="hero-card-title">Wobei ich Sie unterstütze</div>
+          <div class="quick-topics">
+            <div class="quick-topic">
+              <div class="quick-topic-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              </div>
+              <div>
+                <strong>Schulung für Senioren</strong>
+                <span>Handy &amp; Laptop in Ruhe verstehen und sicher nutzen.</span>
+              </div>
+            </div>
+            <div class="quick-topic">
+              <div class="quick-topic-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="12" y1="18" x2="12" y2="18.01"></line></svg>
+              </div>
+              <div>
+                <strong>Neues Smartphone?</strong>
+                <span>Kontakte, Fotos &amp; WhatsApp sicher mitnehmen.</span>
+              </div>
+            </div>
+            <div class="quick-topic">
+              <div class="quick-topic-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+              </div>
+              <div>
+                <strong>WLAN, PC &amp; Drucker</strong>
+                <span>Sauber einrichten für Zuhause oder kleines Büro.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Leistungen & Senioren-Schulung -->
+    <section id="leistungen" class="section-ice">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Leistungen &amp; Schulungen</span>
+          <h2>Klare Hilfe für Ihre Alltags-Technik</h2>
+          <p class="section-lead">Von der persönlichen Einzelschulung bis zur kompletten Einrichtung – in Ruhe abgestimmt auf Ihr Tempo.</p>
+        </div>
+
+        <!-- Featured Seniors Training -->
+        <article class="featured-training">
+          <div>
+            <h3>Technik-Schulung für Senioren: Handy &amp; Laptop sicher nutzen</h3>
+            <p>
+              Sie haben ein Smartphone oder einen Laptop, trauen sich aber manche Funktionen noch nicht zu? Ich zeige Ihnen alles Schritt für Schritt an Ihrem eigenen Gerät – geduldig, ohne Zeitdruck und mit schriftlichen Notizen zum Nachlesen.
+            </p>
+            <ul class="featured-list">
+              <li><strong>Smartphone &amp; Tablet:</strong> WhatsApp, Fotos versenden, Videoanrufe mit der Familie, Schriftgröße anpassen</li>
+              <li><strong>Laptop &amp; PC:</strong> E-Mails schreiben, Online-Formulare, Dokumente ordnen und sicher im Internet surfen</li>
+              <li><strong>Sicherheit im Alltag:</strong> Betrugs-SMS &amp; verdächtige E-Mails erkennen, sichere Passwörter nutzen</li>
+            </ul>
+          </div>
+          <div class="featured-price-box">
+            <span style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: #93c5fd; font-weight: 700;">Individuelles Training</span>
+            <div class="featured-price">1-zu-1 bei Ihnen zu Hause</div>
+            <div class="featured-note">Auch ideal als ruhige Begleitung nach einem Neukauf. Richtwert ca. 49–59 €* pro Einheit (~60–90 Min.).</div>
+            <a href="#kontakt" class="btn btn-white btn-sm" style="margin-top: 4px;">Schulung anfragen</a>
+          </div>
+        </article>
+
+        <div class="cards-grid">
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>Smartphone-Umzug</h3>
+                <span class="price-tag">ab ca. 59 €*</span>
+              </div>
+              <p class="service-desc">Vom alten auf das neue Handy wechseln, ohne dass Fotos oder Chats verloren gehen.</p>
+            </div>
+            <ul class="service-list">
+              <li>Übertragung von Kontakten, Fotos &amp; WhatsApp</li>
+              <li>Grundeinrichtung, Updates &amp; wichtige Apps</li>
+              <li>Kurze, verständliche Einweisung vor Ort</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>WLAN- &amp; Router-Check</h3>
+                <span class="price-tag">ab ca. 69 €*</span>
+              </div>
+              <p class="service-desc">Stabiles Internet in den Räumen, in denen Sie es wirklich nutzen.</p>
+            </div>
+            <ul class="service-list">
+              <li>Router einrichten oder sinnvoll optimieren</li>
+              <li>Repeater / Mesh-Geräte sauber einbinden</li>
+              <li>Bis zu 3 Geräte verbinden &amp; WLAN-Daten notieren</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>PC &amp; Laptop Startklar</h3>
+                <span class="price-tag">ab ca. 79 €*</span>
+              </div>
+              <p class="service-desc">Ein neuer Rechner, der sofort rund läuft – ohne unnötige Werbung oder Cloud-Zwang.</p>
+            </div>
+            <ul class="service-list">
+              <li>Ersteinrichtung &amp; störende Vorinstallationen entfernen</li>
+              <li>Auf Wunsch lokales Windows-Konto ohne Cloud-Zwang</li>
+              <li>Drucker, E-Mail &amp; Standard-Programme einrichten</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>Einzelproblem / Kurz-Service</h3>
+                <span class="price-tag">ab ca. 49 €*</span>
+              </div>
+              <p class="service-desc">Für konkrete Einzelfragen, wenn nur eine bestimmte Sache endlich laufen soll.</p>
+            </div>
+            <ul class="service-list">
+              <li>Drucker neu verbinden oder Scanner einrichten</li>
+              <li>Fernseher / Smart-TV mit dem WLAN verbinden</li>
+              <li>E-Mail-Postfach auf Handy oder PC einrichten</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="draft-notice">
+          <strong>Hinweis zu den Preisen (*Entwurf / Richtwerte):</strong> Die genannten Beträge sind unverbindliche Beispielpakete (Richtwert inkl. Anfahrt im Stadtgebiet Kerpen und gut erreichbarer Umgebung – genaue Anfahrt klären wir vorab). Es finden keine Hardware-Reparaturen statt (z. B. kein Löten oder Displaytausch). <strong>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vorteile -->
+    <section id="vorteile">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Warum Technikanker Kerpen</span>
+          <h2>Pragmatisch, geduldig und auf Augenhöhe</h2>
+          <p class="section-lead">Ob Privatperson, Senior oder kleines Büro: Gute Hilfe bedeutet, dass Sie sich danach sicher fühlen.</p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-badge">1</div>
+            <h3>Geduldig &amp; ohne Fachchinesisch</h3>
+            <p>Ich erkläre jeden Schritt in normaler Sprache und ohne Zeitdruck. Fragen sind ausdrücklich willkommen – auch zweimal oder dreimal.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-badge">2</div>
+            <h3>Auf Wunsch ohne Cloud-Zwang</h3>
+            <p>Sie möchten Ihren PC lieber mit einem lokalen Konto nutzen, statt alles in die Cloud zu laden? Genau solche pragmatischen Lösungen setze ich um.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-badge">3</div>
+            <h3>Schriftliche Spickzettel inklusive</h3>
+            <p>Ob WLAN-Passwort oder Schritte für WhatsApp und Laptop: Wichtige Abläufe notiere ich Ihnen übersichtlich zum Nachlesen.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-badge">4</div>
+            <h3>Transparent &amp; ohne Kleingedrucktes</h3>
+            <p>Wir klären vorab, was gemacht wird und was es kostet. Direkte Bezahlung ohne Abos, ohne Verträge und ohne versteckte Gebühren.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablauf (Deep Blue Contrast Section) -->
+    <section id="ablauf" class="section-navy">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">So läuft’s ab</span>
+          <h2>In drei einfachen Schritten erledigt</h2>
+          <p class="section-lead">Unkompliziert von der ersten Nachricht bis zum sicheren Umgang mit Ihrem Gerät.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Kurz melden</h3>
+            <p>Sie schreiben mir kurz per WhatsApp oder E-Mail, wobei Sie Hilfe oder eine Schulung möchten – gerne ganz formlos.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Termin vor Ort</h3>
+            <p>Ich komme zu Ihnen nach Hause in Kerpen &amp; Umgebung und wir klären vorab kurz den Rahmen.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Alles läuft + Einweisung</h3>
+            <p>Wir probieren alles gemeinsam aus, bis Sie sich sicher fühlen – inkl. kleiner Notizen für den Alltag.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Häufige Fragen</span>
+          <h2>Kurz beantwortet</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Wie läuft eine Senioren-Schulung für Handy oder Laptop ab?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Wir üben direkt an Ihrem eigenen Smartphone oder Laptop – ganz in Ihrem Tempo. Sie bestimmen die Themen (z. B. WhatsApp, Fotos, E-Mail, Videotelefonie oder sicheres Surfen) und bekommen auf Wunsch eine einfache Schritt-für-Schritt-Notiz auf Papier.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Muss ich für einen neuen Windows-PC ein Online-Konto anlegen?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Nein. Auf Wunsch richte ich Ihren Windows-PC oder Laptop mit einem klassischen lokalen Benutzerkonto ein – ganz ohne Cloud-Zwang.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Reparieren Sie auch defekte Handys oder Laptops?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Ich übernehme Einrichtung, Konfiguration, Schulungen, Datenübertragung und Fehlerbehebung bei Software &amp; WLAN. Reine Hardware-Reparaturen (z. B. Displaytausch oder Löten) führe ich nicht durch.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>In welchem Gebiet sind Sie vor Ort unterwegs?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Ich komme zu Ihnen im gesamten Stadtgebiet Kerpen (z. B. Horrem, Sindorf, Kerpen-Mitte) sowie in gut erreichbare Nachbarorte (z. B. Richtung Frechen, Bergheim oder entlang der Bahn- und Busverbindungen). Ob Ihr Ort passt, klären wir einfach kurz vorab.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="section-ice">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Kontakt</span>
+          <h2>Unverbindlich anfragen</h2>
+          <p class="section-lead">Schreiben Sie kurz, wobei Sie Unterstützung oder eine Schulung wünschen – ich melde mich zeitnah mit einem Terminvorschlag.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Direkter Kontakt</h3>
+            <div class="contact-channels">
+              <div class="channel-box">
+                <div class="channel-label">WhatsApp Business (folgt)</div>
+                <div class="channel-value">[Business-Nummer wird noch ergänzt]</div>
+                <div class="channel-hint">Ideal für kurze Nachrichten, Sprachnachrichten oder schnelle Terminfragen.</div>
+              </div>
+              <div class="channel-box">
+                <div class="channel-label">E-Mail (Platzhalter)</div>
+                <div class="channel-value">[technikanker-kerpen@gmail.com]</div>
+                <div class="channel-hint">Für ausführlichere Anfragen oder Terminvorschläge.</div>
+              </div>
+              <div class="channel-box">
+                <div class="channel-label">Einsatzgebiet</div>
+                <div class="channel-value">50169 Kerpen &amp; gut erreichbare Umgebung</div>
+                <div class="channel-hint">Stadtgebiet Kerpen (z. B. Horrem, Sindorf, Mitte) sowie gut angebundene Nachbarorte nach kurzer Absprache.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-helper-card">
+            <h3>Anfrage-Text schnell vorbereiten</h3>
+            <p class="section-lead" style="font-size: 0.9rem; margin-bottom: 16px;">
+              Kein langes Formular – stellen Sie sich hier einfach kurz den Text für WhatsApp oder E-Mail zusammen:
+            </p>
+            <div class="form-group">
+              <label for="topicSelect">Worum geht es?</label>
+              <select id="topicSelect" class="form-control">
+                <option value="Senioren-Schulung (Handy & Laptop)">Senioren-Schulung (Handy &amp; Laptop)</option>
+                <option value="Smartphone-Umzug">Smartphone-Umzug / neues Handy</option>
+                <option value="WLAN & Router">WLAN- &amp; Router-Einrichtung</option>
+                <option value="PC / Laptop">PC oder Laptop einrichten</option>
+                <option value="Drucker / TV / Einzelproblem">Drucker, TV oder Einzelproblem</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cityInput">Ort / Stadtteil (optional)</label>
+              <input id="cityInput" type="text" class="form-control" placeholder="z. B. Kerpen-Horrem oder Sindorf" />
+            </div>
+            <div class="form-group">
+              <label for="noteInput">Kurze Beschreibung</label>
+              <textarea id="noteInput" class="form-control" placeholder="z. B. Schulung für Smartphone (WhatsApp &amp; Fotos) oder Laptop-Grundlagen"></textarea>
+            </div>
+
+            <div id="messagePreview" class="preview-box" aria-live="polite"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+              <button id="copyMsgBtn" type="button" class="btn btn-primary">Nachricht kopieren</button>
+            </div>
+            <div id="copyFeedback" class="copy-feedback">Text in die Zwischenablage kopiert – einfach in WhatsApp oder E-Mail einfügen.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Technikanker Kerpen</strong> · Sami Sadrija · 50169 Kerpen<br />
+        <span>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-modal="impressumModal">Impressum (Platzhalter)</button>
+        <button type="button" data-modal="datenschutzModal">Datenschutz (Platzhalter)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Impressum Modal -->
+  <div id="impressumModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="impressumTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="impressumTitle">Impressum (Entwurf / Platzhalter)</h3>
+        <button type="button" class="modal-close" data-close="impressumModal" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Angaben gemäß § 5 DDG (ehem. § 5 TMG):</strong></p>
+        <p>
+          Technikanker Kerpen (Einzelunternehmen / Kleingewerbe)<br />
+          Inhaber: Sami Sadrija<br />
+          [Straße und Hausnummer ergänzen]<br />
+          50169 Kerpen
+        </p>
+        <p>
+          <strong>Kontakt:</strong><br />
+          Telefon / WhatsApp: [Business-Nummer ergänzen]<br />
+          E-Mail: [Business-E-Mail ergänzen]
+        </p>
+        <p>
+          <strong>Umsatzsteuer-Hinweis:</strong><br />
+          Kleinunternehmer gemäß § 19 UStG – es wird keine Umsatzsteuer ausgewiesen.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Datenschutz Modal -->
+  <div id="datenschutzModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="datenschutzTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="datenschutzTitle">Datenschutzhinweis (Entwurf)</h3>
+        <button type="button" class="modal-close" data-close="datenschutzModal" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Diese Website speichert keine Cookies zu Werbe- oder Analysezwecken und lädt keine externen Tracking-Skripte.</p>
+        <p>Der Anfrage-Generator arbeitet ausschließlich lokal in Ihrem Browser. Erst wenn Sie selbst eine E-Mail oder WhatsApp-Nachricht absenden, werden die von Ihnen eingegebenen Daten zur Bearbeitung Ihrer Anfrage verarbeitet.</p>
+        <p><em>Hinweis: Vor Veröffentlichung bitte eine vollständige Datenschutzerklärung (inkl. Angaben zum Hosting-Anbieter, z. B. GitHub Pages / Cloudflare Pages) ergänzen.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    // Inquiry Message Builder
+    const topicSelect = document.getElementById('topicSelect');
+    const cityInput = document.getElementById('cityInput');
+    const noteInput = document.getElementById('noteInput');
+    const messagePreview = document.getElementById('messagePreview');
+    const copyMsgBtn = document.getElementById('copyMsgBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    function updatePreview() {
+      const topic = topicSelect.value;
+      const city = cityInput.value.trim();
+      const note = noteInput.value.trim();
+
+      let text = `Hallo Technikanker Kerpen,\nich interessiere mich für: ${topic}.`;
+      if (city) {
+        text += `\nOrt: ${city}`;
+      }
+      if (note) {
+        text += `\nDetails: ${note}`;
+      }
+      text += `\n\nWann hätten Sie einen Termin frei?`;
+      messagePreview.textContent = text;
+    }
+
+    topicSelect.addEventListener('change', updatePreview);
+    cityInput.addEventListener('input', updatePreview);
+    noteInput.addEventListener('input', updatePreview);
+    updatePreview();
+
+    copyMsgBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(messagePreview.textContent);
+        copyFeedback.classList.add('is-visible');
+        setTimeout(() => copyFeedback.classList.remove('is-visible'), 3500);
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNodeContents(messagePreview);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+
+    // Modals
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modal = document.getElementById(btn.getAttribute('data-modal'));
+        if (modal) modal.classList.add('is-open');
+      });
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modal = document.getElementById(btn.getAttribute('data-close'));
+        if (modal) modal.classList.remove('is-open');
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('is-open');
+      });
+    });
+  </script>
+</body>
+</html>
