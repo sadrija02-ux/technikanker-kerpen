@@ -185,15 +185,20 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 14px 24px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 600;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      transition: all 0.2s ease;
       line-height: 1.25;
       text-align: center;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #fde68a;
+      outline-offset: 2px;
     }
 
     .btn:active {
@@ -211,6 +216,27 @@
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36);
     }
 
+    .btn-cta {
+      background: #D97706;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-cta:hover {
+      background: #B45309;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.38);
+    }
+
+    .btn-cta:active {
+      transform: translateY(0);
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.3);
+    }
+
     .btn-white {
       background: #ffffff;
       color: var(--navy);
@@ -222,19 +248,20 @@
     }
 
     .btn-outline-light {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border-color: rgba(191, 219, 254, 0.45);
+      background: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      transition: all 0.2s ease;
     }
 
     .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #FFFFFF;
     }
 
     .btn-sm {
-      padding: 9px 15px;
-      font-size: 0.875rem;
+      padding: 11px 18px;
+      font-size: 0.925rem;
     }
 
     /* Sections */
@@ -993,7 +1020,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#kontakt" class="btn btn-white btn-sm">Termin anfragen</a>
+        <a href="#kontakt" class="btn btn-cta btn-sm">Termin anfragen</a>
         <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -1024,7 +1051,7 @@
             Ob Einrichtung von Smartphone, WLAN, PC &amp; Drucker oder eine geduldige Schritt-für-Schritt-Schulung für Handy und Laptop: Ich begleite Sie ohne Fachchinesisch und auf Wunsch ohne Cloud-Zwang.
           </p>
           <div class="hero-cta">
-            <a href="#kontakt" class="btn btn-white">Unverbindlich anfragen</a>
+            <a href="#kontakt" class="btn btn-cta">Unverbindlich anfragen</a>
             <a href="#leistungen" class="btn btn-outline-light">Leistungen &amp; Schulung ansehen</a>
           </div>
           <ul class="trust-list">
@@ -1104,7 +1131,7 @@
             <span style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: #93c5fd; font-weight: 700;">Individuelles Training</span>
             <div class="featured-price">1-zu-1 bei Ihnen zu Hause</div>
             <div class="featured-note">Auch ideal als ruhige Begleitung nach einem Neukauf. Richtwert ca. 49–59 €* pro Einheit (~60–90 Min.).</div>
-            <a href="#kontakt" class="btn btn-white btn-sm" style="margin-top: 4px;">Schulung anfragen</a>
+            <a href="#kontakt" class="btn btn-cta btn-sm" style="margin-top: 4px;">Schulung anfragen</a>
           </div>
         </article>
 
