@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Festpunkt-IT – Sami Sadrija · IT-Beratung, Einrichtung &amp; Schulung vor Ort</title>
   <meta name="description" content="Festpunkt-IT (Sami Sadrija): Unabhängige IT-Beratung, ruhige Einrichtung & verständliche Schulungen vor Ort in 50169 Kerpen & Umgebung." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <style>
     :root {
@@ -915,16 +917,17 @@
       flex-wrap: wrap;
     }
 
-    .footer-links button {
-      background: none;
-      border: 0;
-      padding: 0;
+    .footer-links a {
       color: #bfdbfe;
-      font-family: inherit;
       font-size: 0.9rem;
-      cursor: pointer;
+      font-weight: 500;
       text-decoration: underline;
       text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
     }
 
     /* Modals */
@@ -1106,6 +1109,92 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Festpunkt-IT",
+    "description": "Unabhängige IT-Beratung, ruhige Einrichtung und verständliche 1-zu-1-Schulungen vor Ort für Privatkunden, Senioren und kleine Betriebe in Kerpen und Umgebung.",
+    "url": "https://festpunkt-it.de/",
+    "logo": "https://festpunkt-it.de/assets/logo.png",
+    "image": "https://festpunkt-it.de/assets/logo.png",
+    "priceRange": "€",
+    "currenciesAccepted": "EUR",
+    "founder": {
+      "@type": "Person",
+      "name": "Sami Sadrija"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "50169",
+      "addressLocality": "Kerpen",
+      "addressRegion": "NRW",
+      "addressCountry": "DE"
+    },
+    "email": "kontakt@festpunkt-it.de",
+    "areaServed": [
+      { "@type": "City", "name": "Kerpen" },
+      { "@type": "Place", "name": "Horrem" },
+      { "@type": "Place", "name": "Sindorf" },
+      { "@type": "Place", "name": "Kerpen-Mitte und Nachbarorte" }
+    ],
+    "knowsLanguage": "de",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Leistungen & Schulung",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Technik-Schulung für Senioren (1-zu-1 zu Hause)",
+            "description": "Geduldiges Üben am eigenen Gerät: Smartphone, Tablet, Laptop und PC, inklusive schriftlicher Notizen zum Nachlesen."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "IT- & Kaufberatung (Entscheidungshilfe)",
+            "description": "Unabhängige Empfehlung für Laptop, Smartphone, Drucker oder Router ohne Verkaufsdruck."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Smartphone-Umzug",
+            "description": "Sicherer Wechsel aufs neue Handy: Kontakte, Fotos und WhatsApp ohne Datenverlust übertragen."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "WLAN- & Router-Check",
+            "description": "Stabiles Internet in allen Räumen: Router, Repeater und Mesh sauber einrichten."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "PC / Laptop startklar",
+            "description": "Ersteinrichtung ohne Ballast, auf Wunsch lokales Windows-Konto ohne Cloud-Zwang."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Kurz-Service & Einzelproblem",
+            "description": "Drucker, Scanner oder Smart-TV verbinden, E-Mail oder einzelne App einrichten. Reiner Einrichtungsservice, keine Hardware-Reparaturen."
+          }
+        }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -1642,152 +1731,12 @@
         <span>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span>
       </div>
       <div class="footer-links">
-        <button type="button" data-modal="impressumModal">Impressum (Platzhalter)</button>
-        <button type="button" data-modal="datenschutzModal">Datenschutz (Platzhalter)</button>
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
       </div>
     </div>
   </footer>
 
-  <!-- Impressum Modal -->
-  <div id="impressumModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="impressumTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 id="impressumTitle">Impressum (Entwurf / Platzhalter)</h3>
-        <button type="button" class="modal-close" data-close="impressumModal" aria-label="Schließen">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p><strong>Angaben gemäß § 5 DDG (ehem. § 5 TMG):</strong></p>
-        <p>
-          Festpunkt-IT (Einzelunternehmen / Kleingewerbe)<br />
-          Inhaber: Sami Sadrija<br />
-          [Straße und Hausnummer ergänzen]<br />
-          50169 Kerpen
-        </p>
-        <p>
-          <strong>Kontakt:</strong><br />
-          Telefon / WhatsApp: [Business-Nummer ergänzen]<br />
-          E-Mail: <a href="mailto:kontakt@festpunkt-it.de" style="text-decoration: underline;">kontakt@festpunkt-it.de</a>
-        </p>
-        <p>
-          <strong>Umsatzsteuer-Hinweis:</strong><br />
-          Kleinunternehmer gemäß § 19 UStG – es wird keine Umsatzsteuer ausgewiesen.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Datenschutz Modal -->
-  <div id="datenschutzModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="datenschutzTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 id="datenschutzTitle">Datenschutzhinweis (Entwurf)</h3>
-        <button type="button" class="modal-close" data-close="datenschutzModal" aria-label="Schließen">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p>Diese Website speichert keine Cookies zu Werbe- oder Analysezwecken und lädt keine externen Tracking-Skripte.</p>
-        <p>Der Anfrage-Generator arbeitet ausschließlich lokal in Ihrem Browser. Erst wenn Sie selbst eine E-Mail absenden, werden die von Ihnen eingegebenen Daten zur Bearbeitung Ihrer Anfrage verarbeitet.</p>
-        <p><em>Hinweis: Vor vollständiger Veröffentlichung bitte eine vollständige Datenschutzerklärung (inkl. Hosting-Hinweis für GitHub Pages) ergänzen.</em></p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Mobile Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileNav = document.getElementById('mobileNav');
-    menuToggle.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // FAQ Accordion
-    document.querySelectorAll('.faq-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', String(isOpen));
-      });
-    });
-
-    // Inquiry Message Builder + Direct Mailto
-    const topicSelect = document.getElementById('topicSelect');
-    const modeSelect = document.getElementById('modeSelect');
-    const addressInput = document.getElementById('addressInput');
-    const b2bCheck = document.getElementById('b2bCheck');
-    const noteInput = document.getElementById('noteInput');
-    const messagePreview = document.getElementById('messagePreview');
-    const copyMsgBtn = document.getElementById('copyMsgBtn');
-    const copyFeedback = document.getElementById('copyFeedback');
-    const mailtoBtn = document.getElementById('mailtoBtn');
-
-    function updatePreview() {
-      const topic = topicSelect.value;
-      const mode = modeSelect.value;
-      const address = addressInput.value.trim();
-      const isB2B = b2bCheck.checked;
-      const note = noteInput.value.trim();
-
-      let text = `Hallo Festpunkt-IT,\nich interessiere mich für: ${topic}.`;
-      text += `\nTerminart: ${mode}`;
-      if (isB2B) text += `\nKundentyp: Unternehmen / Gewerbe (B2B)`;
-      if (address) text += `\nAdresse: ${address}`;
-      if (note) text += `\nDetails: ${note}`;
-      text += `\n\nWann hätten Sie einen Termin frei?`;
-
-      messagePreview.textContent = text;
-      const subjectPrefix = isB2B ? 'B2B-Anfrage' : 'Anfrage';
-      const subject = encodeURIComponent(`${subjectPrefix}: ${topic} (${mode})`);
-      const body = encodeURIComponent(text);
-      mailtoBtn.href = `mailto:kontakt@festpunkt-it.de?subject=${subject}&body=${body}`;
-    }
-
-    topicSelect.addEventListener('change', updatePreview);
-    modeSelect.addEventListener('change', updatePreview);
-    addressInput.addEventListener('input', updatePreview);
-    b2bCheck.addEventListener('change', updatePreview);
-    noteInput.addEventListener('input', updatePreview);
-    updatePreview();
-
-    copyMsgBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(messagePreview.textContent);
-        copyFeedback.classList.add('is-visible');
-        setTimeout(() => copyFeedback.classList.remove('is-visible'), 3500);
-      } catch (e) {
-        const range = document.createRange();
-        range.selectNodeContents(messagePreview);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }
-    });
-
-    // Modals
-    document.querySelectorAll('[data-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const modal = document.getElementById(btn.getAttribute('data-modal'));
-        if (modal) modal.classList.add('is-open');
-      });
-    });
-
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const modal = document.getElementById(btn.getAttribute('data-close'));
-        if (modal) modal.classList.remove('is-open');
-      });
-    });
-
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) backdrop.classList.remove('is-open');
-      });
-    });
-  </script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>
