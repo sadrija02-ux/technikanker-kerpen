@@ -1566,8 +1566,21 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="cityInput">Ort / Stadtteil (optional)</label>
-              <input id="cityInput" type="text" class="form-control" placeholder="z. B. Kerpen-Horrem oder Sindorf" />
+              <label for="modeSelect">Wie soll der Termin stattfinden?</label>
+              <select id="modeSelect" class="form-control">
+                <option value="Vor Ort beim Kunden">Vor Ort bei mir (Kerpen &amp; Umgebung)</option>
+                <option value="Remote (Fernwartung / online)">Remote (Fernwartung / online)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="addressInput">Straße &amp; Ort (für Vor-Ort-Termine)</label>
+              <input id="addressInput" type="text" class="form-control" placeholder="z. B. Hauptstraße 12, 50169 Kerpen-Horrem" />
+            </div>
+            <div class="form-group">
+              <label for="b2bCheck" style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg-warm); cursor: pointer; font-weight: 500; margin-bottom: 0;">
+                <input id="b2bCheck" type="checkbox" style="width: 18px; height: 18px; accent-color: var(--amber); flex-shrink: 0; cursor: pointer;" />
+                <span>Ich frage als <strong>Unternehmen / Gewerbe (B2B)</strong> an</span>
+              </label>
             </div>
             <div class="form-group">
               <label for="noteInput">Kurze Beschreibung (optional)</label>
@@ -1669,7 +1682,9 @@
 
     // Inquiry Message Builder + Direct Mailto
     const topicSelect = document.getElementById('topicSelect');
-    const cityInput = document.getElementById('cityInput');
+    const modeSelect = document.getElementById('modeSelect');
+    const addressInput = document.getElementById('addressInput');
+    const b2bCheck = document.getElementById('b2bCheck');
     const noteInput = document.getElementById('noteInput');
     const messagePreview = document.getElementById('messagePreview');
     const copyMsgBtn = document.getElementById('copyMsgBtn');
@@ -1678,22 +1693,29 @@
 
     function updatePreview() {
       const topic = topicSelect.value;
-      const city = cityInput.value.trim();
+      const mode = modeSelect.value;
+      const address = addressInput.value.trim();
+      const isB2B = b2bCheck.checked;
       const note = noteInput.value.trim();
 
       let text = `Hallo Festpunkt-IT,\nich interessiere mich für: ${topic}.`;
-      if (city) text += `\nOrt: ${city}`;
+      text += `\nTerminart: ${mode}`;
+      if (isB2B) text += `\nKundentyp: Unternehmen / Gewerbe (B2B)`;
+      if (address) text += `\nAdresse: ${address}`;
       if (note) text += `\nDetails: ${note}`;
       text += `\n\nWann hätten Sie einen Termin frei?`;
 
       messagePreview.textContent = text;
-      const subject = encodeURIComponent(`Anfrage: ${topic}`);
+      const subjectPrefix = isB2B ? 'B2B-Anfrage' : 'Anfrage';
+      const subject = encodeURIComponent(`${subjectPrefix}: ${topic} (${mode})`);
       const body = encodeURIComponent(text);
       mailtoBtn.href = `mailto:kontakt@festpunkt-it.de?subject=${subject}&body=${body}`;
     }
 
     topicSelect.addEventListener('change', updatePreview);
-    cityInput.addEventListener('input', updatePreview);
+    modeSelect.addEventListener('change', updatePreview);
+    addressInput.addEventListener('input', updatePreview);
+    b2bCheck.addEventListener('change', updatePreview);
     noteInput.addEventListener('input', updatePreview);
     updatePreview();
 
