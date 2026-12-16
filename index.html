@@ -33,7 +33,7 @@
       --radius-lg: 22px;
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.09);
-      --max-w: 1120px;
+      --max-w: 100%;
     }
 
     *, *::before, *::after {
@@ -65,7 +65,7 @@
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 clamp(16px, 4vw, 72px);
     }
 
     /* Keyword Highlights */
@@ -1081,8 +1081,8 @@
 
     @media (min-width: 1024px) {
       .header-inner {
-        max-width: 1440px;
-        padding: 12px 36px;
+        max-width: none;
+        padding: 12px clamp(24px, 4vw, 72px);
         gap: 32px;
       }
       .brand-logo {
@@ -1096,16 +1096,62 @@
       .mobile-nav {
         display: none !important;
       }
+      .section-header {
+        max-width: 900px;
+      }
+      .faq-list {
+        max-width: none;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
     }
 
     @media (min-width: 1280px) {
       .header-inner {
-        padding: 14px 48px;
+        padding: 14px clamp(32px, 4vw, 72px);
         gap: 48px;
       }
       .nav-links {
-        gap: 44px;
-        font-size: 0.98rem;
+        gap: clamp(32px, 3vw, 56px);
+        font-size: 1rem;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: clamp(48px, 5vw, 96px);
+      }
+      .hero-subtitle {
+        max-width: 680px;
+        font-size: 1.12rem;
+      }
+      .hero-visual {
+        justify-content: flex-end;
+      }
+      .hero-illus-card {
+        max-width: 580px;
+      }
+      .featured-training {
+        grid-template-columns: 1.6fr 0.8fr;
+        padding: 44px 48px;
+        gap: 40px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .service-card-wide .icon-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .values-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .steps-grid {
+        gap: 28px;
+      }
+      .contact-grid {
+        gap: clamp(28px, 3vw, 52px);
       }
     }
   </style>
